@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Builder — KEVSEC</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ── Theme tokens ── */
+[data-theme="dark"] {
+  --bg:       #0c0f14;
+  --bg2:      #111620;
+  --bg3:      #161d28;
+  --bg4:      #1c2535;
+  --border:   #253040;
+  --border2:  #2e3d52;
+  --text:     #ffffff;
+  --text2:    #dde8f4;
+  --dim:      #9db0c4;
+  --green:    #22c97e;
+  --green-bg: rgba(34,201,126,.1);
+  --green-bd: rgba(34,201,126,.25);
+  --amber:    #f59e0b;
+  --red:      #f87171;
+  --shadow:   0 2px 16px rgba(0,0,0,.4);
+  --card-bg:  var(--bg2);
+}
+[data-theme="light"] {
+  --bg:       #f0f4f8;
+  --bg2:      #ffffff;
+  --bg3:      #f7f9fc;
+  --bg4:      #edf2f7;
+  --border:   #d0dae6;
+  --border2:  #b8c8dc;
+  --text:     #1a2333;
+  --text2:    #3d5166;
+  --dim:      #6a7f96;
+  --green:    #0f9e5e;
+  --green-bg: rgba(15,158,94,.08);
+  --green-bd: rgba(15,158,94,.3);
+  --amber:    #b45309;
+  --red:      #dc2626;
+  --shadow:   0 2px 16px rgba(0,0,0,.1);
+  --card-bg:  #ffffff;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { font-size:15px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  transition: background .25s, color .25s;
+}
+
+/* ── HEADER ── */
+.hdr {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+.hdr-brand { font-weight: 700; font-size: 16px; color: var(--text); letter-spacing: .5px; }
+.hdr-brand span { color: var(--green); }
+.hdr-right { display: flex; align-items: center; gap: 14px; }
+.theme-toggle {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.theme-toggle:hover { border-color: var(--green); color: var(--green); }
+.hdr-note { font-size: 12px; color: var(--dim); }
+
+/* ── HERO BANNER ── */
+.hero {
+  background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 32px 28px;
+  text-align: center;
+}
+.hero h1 { font-size: 26px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.hero p { font-size: 15px; color: var(--text2); max-width: 560px; margin: 0 auto 20px; line-height: 1.7; }
+.steps-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.step-pill {
+  background: var(--green-bg);
+  border: 1px solid var(--green-bd);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.step-pill .num {
+  background: var(--green);
+  color: var(--bg2);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ── LAYOUT ── */
+.page-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 100px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  align-items: start;
+}
+.wrap { min-width: 0; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: sticky;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tip-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.tip-card-hdr {
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tip-card-hdr-icon { font-size: 16px; }
+.tip-card-hdr-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.tip-card-body { padding: 14px 16px; }
+.tip-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.tip-item:last-child { margin-bottom: 0; }
+.tip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.tip-item-text { font-size: 12px; color: var(--text); line-height: 1.6; }
+.tip-item-text strong { color: var(--green); font-weight: 600; }
+.tip-item-text em { color: var(--amber); font-style: normal; font-weight: 500; }
+.tip-divider { height: 1px; background: var(--border); margin: 10px 0; }
+.verb-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.verb-pill {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 10px;
+}
+.do-dont {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.do-col, .dont-col { font-size: 11px; line-height: 1.7; }
+.do-col-hdr { color: var(--green); font-weight: 700; font-size: 11px; margin-bottom: 4px; }
+.dont-col-hdr { color: var(--red); font-weight: 700; font-size: 11px; margin-bottom: 4px; }
+.do-col div, .dont-col div { color: var(--text); }
+
+@media(max-width: 900px) {
+  .page-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; flex-direction: row; flex-wrap: wrap; }
+  .tip-card { flex: 1 1 280px; }
+}
+@media(max-width: 600px) {
+  .page-layout { padding: 16px 12px 80px; gap: 16px; }
+  .sidebar { display: none; }
+}
+
+/* ── SECTION CARDS ── */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.card:focus-within { border-color: var(--green); }
+.card-hdr {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg3);
+}
+.card-icon { font-size: 20px; flex-shrink: 0; }
+.card-hdr-text { flex: 1; }
+.card-title { font-size: 15px; font-weight: 600; color: var(--text); }
+.card-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.card-body { padding: 22px; }
+
+/* ── FORM CONTROLS ── */
+.row { display: grid; gap: 16px; margin-bottom: 16px; }
+.row.cols2 { grid-template-columns: 1fr 1fr; }
+.row.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+.row.col1  { grid-template-columns: 1fr; }
+.fld { display: flex; flex-direction: column; gap: 6px; }
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: .3px;
+}
+label .opt { font-weight: 400; color: var(--dim); font-size: 11px; }
+
+input[type=text], input[type=email], input[type=tel], input[type=url],
+select, textarea {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px; /* 16px min prevents iOS auto-zoom on focus */
+  padding: 10px 13px;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  width: 100%;
+  -webkit-appearance: none; /* consistent look on iOS Safari */
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-bg);
+}
+input::placeholder, textarea::placeholder { color: var(--border2); }
+textarea { resize: vertical; line-height: 1.7; }
+select { cursor: pointer; appearance: auto; }
+
+.tip {
+  font-size: 11px;
+  color: var(--dim);
+  line-height: 1.6;
+  margin-top: 3px;
+}
+.tip strong { color: var(--text2); font-weight: 500; }
+
+/* ── TAG INPUT ── */
+.tag-wrap {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 6px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  cursor: text;
+  transition: border-color .2s, box-shadow .2s;
+}
+.tag-wrap:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-bg);
+}
+.tag {
+  background: var(--green-bg);
+  border: 1px solid var(--green-bd);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tag button {
+  background: none;
+  border: none;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  line-height: 1;
+  opacity: .7;
+}
+.tag button:hover { opacity: 1; }
+.tag-inp {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  flex: 1;
+  min-width: 140px;
+  padding: 3px 4px;
+}
+
+/* ── REPEATABLE BLOCKS ── */
+.block-list { display: flex; flex-direction: column; gap: 14px; }
+.block {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  border-left: 4px solid var(--border2);
+  transition: border-left-color .2s;
+}
+.block:focus-within { border-left-color: var(--green); }
+.block-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.block-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.rm-btn {
+  background: none;
+  border: 1px solid rgba(248,113,113,.3);
+  color: var(--red);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.rm-btn:hover { background: rgba(248,113,113,.1); }
+
+/* ── BULLETS ── */
+.blist { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+.brow { display: flex; gap: 8px; align-items: center; }
+.brow-dot { color: var(--green); flex-shrink: 0; font-size: 16px; line-height: 1; margin-top: 1px; }
+.brow input { flex: 1; }
+.bdel {
+  background: none;
+  border: none;
+  color: var(--dim);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0 4px;
+  line-height: 1;
+  transition: color .2s;
+  flex-shrink: 0;
+}
+.bdel:hover { color: var(--red); }
+
+.add-bullet {
+  background: none;
+  border: 1px dashed var(--border2);
+  color: var(--dim);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+  text-align: left;
+  transition: all .2s;
+}
+.add-bullet:hover { border-color: var(--green); color: var(--green); }
+
+.bullet-guide {
+  background: var(--green-bg);
+  border: 1px solid var(--green-bd);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+.bullet-guide strong { color: var(--green); }
+
+/* ── ADD BLOCK BUTTON ── */
+.add-block {
+  background: var(--bg3);
+  border: 2px dashed var(--border2);
+  color: var(--text2);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 14px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all .2s;
+  width: 100%;
+}
+.add-block:hover { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+.add-block::before { content: '+'; font-size: 20px; font-weight: 300; }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+/* ── GENERATE AREA ── */
+.gen-card {
+  background: var(--card-bg);
+  border: 2px solid var(--green-bd);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.gen-card h2 { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.gen-card p { font-size: 14px; color: var(--text2); margin-bottom: 22px; line-height: 1.6; }
+.gen-btn {
+  background: var(--green);
+  border: none;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 15px 50px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 4px 14px var(--green-bg);
+}
+[data-theme="dark"] .gen-btn { color: #031a0e; }
+.gen-btn:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 20px var(--green-bg); }
+.gen-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.gen-status {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 14px;
+  min-height: 20px;
+}
+.gen-status.success { color: var(--green); font-weight: 600; }
+.gen-status.error   { color: var(--red); }
+
+/* ── SUCCESS TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--green);
+  color: #031a0e;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px 22px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all .35s cubic-bezier(.4,0,.2,1);
+  z-index: 9999;
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ── LIGHT MODE OVERRIDES ── */
+[data-theme="light"] label { color: var(--text); }
+[data-theme="light"] input[type=text],
+[data-theme="light"] input[type=email],
+[data-theme="light"] input[type=tel],
+[data-theme="light"] input[type=url],
+[data-theme="light"] select,
+[data-theme="light"] textarea { color: #0a1526; background: #ffffff; }
+[data-theme="light"] .tag-inp { color: #0a1526; }
+[data-theme="light"] .hdr-note { color: var(--text2); }
+[data-theme="light"] .tip { color: #4a5e74; }
+[data-theme="light"] .tip strong { color: #1a2333; }
+[data-theme="light"] .bullet-guide { color: #2a3d52; }
+
+/* ── DATE WRAP ── */
+.date-wrap { position: relative; }
+.date-wrap .date-text { padding-right: 36px; }
+.date-wrap .date-pick-btn {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 36px;
+  background: none;
+  border: none;
+  border-left: 1px solid var(--border);
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 6px 6px 0;
+  transition: background .2s, color .2s;
+}
+.date-wrap .date-pick-btn:hover { background: var(--bg4); color: var(--green); }
+.date-wrap input[type=month] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+}
+
+/* ── MOBILE ── */
+@media(max-width: 600px) {
+  .row.cols2, .row.cols3 { grid-template-columns: 1fr; }
+  .wrap { padding: 16px 12px 80px; }
+  .hero { padding: 22px 16px; }
+  .hero h1 { font-size: 20px; }
+  .hdr { padding: 0 14px; }
+  .hdr-note { display: none; }
+  .card-body { padding: 16px; }
+  .steps-row { gap: 8px; }
+  .step-pill { font-size: 11px; padding: 5px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="hdr">
+  <div class="hdr-brand"><span>⬡</span> Resume Builder</div>
+  <div class="hdr-right">
+    <span class="hdr-note">Your file downloads automatically</span>
+    <div style="display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 10px;">
+      <span style="font-size:11px;color:var(--dim);margin-right:2px">Text</span>
+      <button onclick="adjustSize(-1)" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:14px;font-weight:700;padding:0 4px;line-height:1" title="Smaller text">A−</button>
+      <button onclick="adjustSize(1)"  style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:17px;font-weight:700;padding:0 4px;line-height:1" title="Larger text">A+</button>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">☀️ Light Mode</button>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <h1>Build Your Resume in Minutes</h1>
+  <p>Fill in your information below and click <strong>Generate Resume</strong>. A perfectly formatted Word document will download directly to your device — ready to send to employers.</p>
+  <div class="steps-row">
+    <div class="step-pill"><span class="num">1</span> Fill in your info</div>
+    <div class="step-pill"><span class="num">2</span> Click Generate</div>
+    <div class="step-pill"><span class="num">3</span> File downloads instantly</div>
+  </div>
+</div>
+
+<div class="page-layout">
+<div class="wrap">
+
+  <!-- ── PERSONAL INFO ── -->
+  <div class="card">
+    <div class="card-hdr">
+      <span class="card-icon">👤</span>
+      <div class="card-hdr-text">
+        <div class="card-title">Your Contact Information</div>
+        <div class="card-desc">This goes at the very top of your resume so employers can reach you</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row cols2">
+        <div class="fld">
+          <label>Full Name <span style="color:var(--red)">*</span></label>
+          <input type="text" id="f-name" placeholder="e.g. Maria Johnson" oninput="save()">
+        </div>
+        <div class="fld">
+          <label>Your Job Title or Goal <span class="opt">(optional)</span></label>
+          <input type="text" id="f-title" placeholder="e.g. Registered Nurse · Teacher · Office Manager" oninput="save()">
+          <div class="tip">What type of work are you looking for? This appears under your name.</div>
+        </div>
+      </div>
+      <div class="row cols2">
+        <div class="fld">
+          <label>City, State</label>
+          <input type="text" id="f-location" placeholder="e.g. Chicago, Illinois" oninput="save()">
+        </div>
+        <div class="fld">
+          <label>Phone Number</label>
+          <input type="tel" id="f-phone" placeholder="e.g. 414-555-0100" oninput="save()">
+        </div>
+      </div>
+      <div class="row cols2">
+        <div class="fld">
+          <label>Email Address</label>
+          <input type="email" id="f-email" placeholder="e.g. maria.johnson@gmail.com" oninput="save()">
+        </div>
+        <div class="fld">
+          <label>LinkedIn Profile <span class="opt">(optional)</span></label>
+          <input type="text" id="f-linkedin" placeholder="e.g. linkedin.com/in/maria-johnson" oninput="save()">
+        </div>
+      </div>
+      <div class="row cols2">
+        <div class="fld">
+          <label>Personal Website / Portfolio <span class="opt">(optional)</span></label>
+          <input type="url" id="f-website" placeholder="e.g. https://portfolio.yourname.com" oninput="save()">
+        </div>
+        <div class="fld">
+          <label>GitHub <span class="opt">(optional — for tech roles)</span></label>
+          <input type="text" id="f-github" placeholder="e.g. github.com/YourHandle" oninput="save()">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SUMMARY ── -->
+  <div class="card">
+    <div class="card-hdr">
+      <span class="card-icon">💬</span>
+      <div class="card-hdr-text">
+        <div class="card-title">About You</div>
+        <div class="card-desc">A short paragraph (2–3 sentences) at the top of your resume — your "elevator pitch"</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="fld">
+        <label>Write 2–3 sentences about yourself and what you bring to the job</label>
+        <textarea id="f-summary" rows="4"
+          placeholder="e.g. Dedicated Registered Nurse with 8 years of experience in critical care and patient advocacy. Skilled in medication management, care coordination, and building trust with patients and families. Committed to delivering compassionate, evidence-based care." oninput="save()"></textarea>
+        <div class="tip">
+          <strong>Tips:</strong>
+          Mention your years of experience, your main skills, and what makes you good at your job.
+          You can write this after filling out the rest of the form if it's easier.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WORK EXPERIENCE ── -->
+  <div class="card">
+    <div class="card-hdr">
+      <span class="card-icon">💼</span>
+      <div class="card-hdr-text">
+        <div class="card-title">Work Experience</div>
+        <div class="card-desc">List every job you want to include, starting with the most recent. Include part-time, volunteer, and freelance work.</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="block-list" id="exp-list"></div>
+      <button class="add-block" onclick="addExp()">Add a Job</button>
+    </div>
+  </div>
+
+  <!-- ── EDUCATION ── -->
+  <div class="card">
+    <div class="card-hdr">
+      <span class="card-icon">🎓</span>
+      <div class="card-hdr-text">
+        <div class="card-title">Education</div>
+        <div class="card-desc">Degrees, diplomas, trade school, certificates, online courses — anything you've completed counts</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="block-list" id="edu-list"></div>
+      <button class="add-block" onclick="addEdu()">Add Education</button>
+    </div>
+  </div>
+
+  <!-- ── SKILLS ── -->
+  <div class="card">
+    <div class="card-hdr">
+      <span class="card-icon">⚡</span>
+      <div class="card-hdr-text">
+        <div class="card-title">Skills</div>
+        <div class="card-desc">Think software, tools, languages, equipment, and soft skills — anything you're good at</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="fld" style="margin-bottom:20px">
+        <label>Quick Skills — type one and press Enter to add it as a tag</label>
+        <div class="tag-wrap" id="comp-wrap" onclick="document.getElementById('comp-inp').focus()">
+          <input class="tag-inp" id="comp-inp" placeholder="e.g. Microsoft Excel, CPR Certified, Spanish...">
+        </div>
+        <div class="tip">Press <strong>Enter</strong> or <strong>comma</strong> to add each skill. These appear as a keyword row at the top of the Skills section — great for applicant tracking systems (ATS).</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="margin-bottom:12px">
+        <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:4px">Skill Categories <span class="opt" style="font-weight:400;font-size:12px;color:var(--dim)">(optional but recommended)</span></div>
+        <div class="tip">Group your skills under headings. Examples: <strong>Customer Service</strong> · <strong>Computer Skills</strong> · <strong>Medical Skills</strong> · <strong>Management</strong></div>
+      </div>
+      <div class="block-list" id="skills-list"></div>
+      <button class="add-block" onclick="addSkill()">Add a Skill Category</button>
+    </div>
+  </div>
+
+  <!-- ── CERTIFICATIONS ── -->
+  <div class="card">
+    <div class="card-hdr">
+      <span class="card-icon">📜</span>
+      <div class="card-hdr-text">
+        <div class="card-title">Certifications &amp; Licenses <span class="opt" style="font-weight:400;font-size:12px;color:var(--dim)">(optional)</span></div>
+        <div class="card-desc">Include professional licenses, certifications, and any in-progress credentials</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="fld">
+        <label>List your certifications — separate each with a bullet point or comma</label>
+        <textarea id="f-certs" rows="3"
+          placeholder="e.g. CPR &amp; AED Certified • Wisconsin RN License #12345 • ServSafe Manager • CompTIA Security+ • Real Estate License (In Progress)" oninput="save()"></textarea>
+        <div class="tip">Include licenses required for your field, safety certifications, and any "in progress" ones that show you're advancing.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROJECTS ── -->
+  <div class="card">
+    <div class="card-hdr">
+      <span class="card-icon">🔧</span>
+      <div class="card-hdr-text">
+        <div class="card-title">Projects &amp; Achievements <span class="opt" style="font-weight:400;font-size:12px;color:var(--dim)">(optional)</span></div>
+        <div class="card-desc">Side projects, school projects, community work, or major accomplishments — anything you're proud of</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="block-list" id="proj-list"></div>
+      <button class="add-block" onclick="addProj()">Add a Project or Achievement</button>
+    </div>
+  </div>
+
+  <!-- ── GENERATE ── -->
+  <div class="gen-card">
+    <h2>Ready to Generate Your Resume?</h2>
+    <p>Click the button below. Your resume will be created as a Word (.docx) file and will <strong>download automatically</strong> to your computer or phone — just like downloading any other file. Open it in Microsoft Word or Google Docs to print or make final edits.</p>
+    <button class="gen-btn" id="gen-btn" onclick="generate()">⬇ Generate &amp; Download Resume</button>
+    <div class="gen-status" id="gen-status"></div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+
+  <!-- Tips: What Makes a Great Resume -->
+  <div class="tip-card">
+    <div class="tip-card-hdr">
+      <span class="tip-card-hdr-icon">💡</span>
+      <span class="tip-card-hdr-title">What Makes a Great Resume</span>
+    </div>
+    <div class="tip-card-body">
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text"><strong>One page</strong> for less than 10 years experience. Two pages max for senior roles.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text"><strong>Tailor it</strong> — read the job posting and mirror the keywords they use.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text"><strong>Numbers win.</strong> "Served 80 customers/day" beats "Served customers."</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text"><strong>Reverse order</strong> — most recent job goes first, always.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text"><strong>No photos, no age,</strong> no personal info beyond name, phone, email, city.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text"><strong>Proofread twice.</strong> One typo can disqualify you — have someone else read it too.</div></div>
+    </div>
+  </div>
+
+  <!-- Power Verbs -->
+  <div class="tip-card">
+    <div class="tip-card-hdr">
+      <span class="tip-card-hdr-icon">⚡</span>
+      <span class="tip-card-hdr-title">Power Verbs to Start With</span>
+    </div>
+    <div class="tip-card-body">
+      <div style="font-size:11px;color:var(--text2);margin-bottom:8px">Start each bullet with one of these — they're stronger than "Responsible for"</div>
+      <div class="verb-list">
+        <span class="verb-pill">Managed</span><span class="verb-pill">Led</span><span class="verb-pill">Created</span>
+        <span class="verb-pill">Improved</span><span class="verb-pill">Trained</span><span class="verb-pill">Resolved</span>
+        <span class="verb-pill">Increased</span><span class="verb-pill">Reduced</span><span class="verb-pill">Delivered</span>
+        <span class="verb-pill">Organized</span><span class="verb-pill">Developed</span><span class="verb-pill">Assisted</span>
+        <span class="verb-pill">Coordinated</span><span class="verb-pill">Implemented</span><span class="verb-pill">Achieved</span>
+        <span class="verb-pill">Streamlined</span><span class="verb-pill">Maintained</span><span class="verb-pill">Supervised</span>
+        <span class="verb-pill">Processed</span><span class="verb-pill">Scheduled</span><span class="verb-pill">Supported</span>
+        <span class="verb-pill">Operated</span><span class="verb-pill">Handled</span><span class="verb-pill">Built</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Do / Don't -->
+  <div class="tip-card">
+    <div class="tip-card-hdr">
+      <span class="tip-card-hdr-icon">✅</span>
+      <span class="tip-card-hdr-title">Do's &amp; Don'ts</span>
+    </div>
+    <div class="tip-card-body">
+      <div class="do-dont">
+        <div class="do-col">
+          <div class="do-col-hdr">✓ DO</div>
+          <div>Use bullet points</div>
+          <div>Include dates</div>
+          <div>List licenses</div>
+          <div>Mention volunteer work</div>
+          <div>Use consistent formatting</div>
+          <div>Save as .docx or PDF</div>
+        </div>
+        <div class="dont-col">
+          <div class="dont-col-hdr">✗ DON'T</div>
+          <div>Use "I" or "me"</div>
+          <div>Add a photo</div>
+          <div>List references here</div>
+          <div>Use fancy colors</div>
+          <div>Use tiny font (&lt;10pt)</div>
+          <div>Have gaps unexplained</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Tips -->
+  <div class="tip-card">
+    <div class="tip-card-hdr">
+      <span class="tip-card-hdr-icon">💬</span>
+      <span class="tip-card-hdr-title">Writing Your Summary</span>
+    </div>
+    <div class="tip-card-body">
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text">Sentence 1: <em>Years of experience + your field</em></div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text">Sentence 2: <em>Your top 2–3 skills or strengths</em></div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text">Sentence 3: <em>What you bring to the employer</em></div></div>
+      <div class="tip-divider"></div>
+      <div style="font-size:11px;color:var(--text2);line-height:1.7"><strong style="color:var(--green)">Example:</strong> "Dedicated retail associate with 6 years of customer service experience. Skilled in inventory management, cash handling, and conflict resolution. Known for building loyal customer relationships and consistently exceeding sales goals."</div>
+    </div>
+  </div>
+
+  <!-- ATS Tips -->
+  <div class="tip-card">
+    <div class="tip-card-hdr">
+      <span class="tip-card-hdr-icon">🤖</span>
+      <span class="tip-card-hdr-title">Beat the ATS Scanner</span>
+    </div>
+    <div class="tip-card-body">
+      <div style="font-size:11px;color:var(--text2);margin-bottom:8px;line-height:1.6">Most companies use software to scan resumes before a human sees them. Here's how to get through:</div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text">Copy exact phrases from the job posting into your resume</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text">Spell out abbreviations: <em>"Registered Nurse (RN)"</em></div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text">Use standard section names: "Work Experience" not "Where I've Been"</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-item-text">Don't put important info in headers/footers — scanners skip them</div></div>
+    </div>
+  </div>
+
+</aside>
+
+</div><!-- /page-layout -->
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── TEXT SIZE ────────────────────────────────────────────────────────────────
+const SIZES = [13, 15, 17, 19, 22];
+let sizeIdx = 1;
+function adjustSize(delta) {
+  sizeIdx = Math.max(0, Math.min(SIZES.length - 1, sizeIdx + delta));
+  document.documentElement.style.fontSize = SIZES[sizeIdx] + 'px';
+  try { localStorage.setItem('rv_size', sizeIdx); } catch(e){}
+}
+try {
+  const s = parseInt(localStorage.getItem('rv_size'));
+  if (!isNaN(s) && s >= 0 && s < SIZES.length) {
+    sizeIdx = s;
+    document.documentElement.style.fontSize = SIZES[s] + 'px';
+  }
+} catch(e){}
+
+// ── THEME ────────────────────────────────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('theme-btn').textContent = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+  try { localStorage.setItem('rv_theme', isDark ? 'light' : 'dark'); } catch(e){}
+}
+// Restore saved theme
+try {
+  const saved = localStorage.getItem('rv_theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.getElementById('theme-btn').textContent = saved === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+  }
+} catch(e){}
+
+// ── DATE PICKER HELPER ───────────────────────────────────────────────────────
+const MONTHS = ['January','February','March','April','May','June',
+                 'July','August','September','October','November','December'];
+function setDateText(picker, cls) {
+  if (!picker.value) return;
+  const [y, m] = picker.value.split('-');
+  const text = MONTHS[parseInt(m,10)-1] + ' ' + y;
+  // find the text input in the same date-wrap
+  const textInput = picker.closest('.date-wrap').querySelector('.' + cls);
+  if (textInput) { textInput.value = text; textInput.dispatchEvent(new Event('input')); }
+}
+
+// ── TAG INPUT ────────────────────────────────────────────────────────────────
+let tags = [];
+function renderTags() {
+  const wrap = document.getElementById('comp-wrap');
+  wrap.querySelectorAll('.tag').forEach(t => t.remove());
+  const inp = document.getElementById('comp-inp');
+  tags.forEach((t, i) => {
+    const el = document.createElement('div');
+    el.className = 'tag';
+    el.innerHTML = t + '<button onclick="removeTag(' + i + ')">×</button>';
+    wrap.insertBefore(el, inp);
+  });
+}
+function addTag(v) {
+  v = v.trim().replace(/,+$/, '').trim();
+  if (v && !tags.includes(v)) { tags.push(v); renderTags(); save(); }
+}
+function removeTag(i) { tags.splice(i, 1); renderTags(); save(); }
+document.getElementById('comp-inp').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault(); addTag(e.target.value); e.target.value = '';
+  } else if (e.key === 'Backspace' && !e.target.value && tags.length) {
+    removeTag(tags.length - 1);
+  }
+});
+
+// ── SKILL CATEGORIES ─────────────────────────────────────────────────────────
+function addSkill(cat='', items='') {
+  const list = document.getElementById('skills-list');
+  const n = list.children.length + 1;
+  const d = document.createElement('div');
+  d.className = 'block';
+  d.innerHTML = `
+    <div class="block-top">
+      <span class="block-lbl">Skill Group ${n}</span>
+      <button class="rm-btn" onclick="this.closest('.block').remove(); renum('skills-list','Skill Group'); save()">Remove</button>
+    </div>
+    <div class="row cols2">
+      <div class="fld">
+        <label>Category Name</label>
+        <input type="text" class="sk-cat" value="${x(cat)}" placeholder="e.g. Computer Skills · Patient Care · Management · Languages" oninput="save()">
+      </div>
+      <div class="fld">
+        <label>Skills in this category (separate with commas)</label>
+        <input type="text" class="sk-items" value="${x(items)}" placeholder="e.g. Microsoft Office, Excel, QuickBooks, Typing 65 WPM" oninput="save()">
+      </div>
+    </div>`;
+  list.appendChild(d);
+}
+
+// ── WORK EXPERIENCE ──────────────────────────────────────────────────────────
+const EXP_TIPS = [
+  'Started with an action verb: "Managed," "Helped," "Trained," "Created," "Reduced"',
+  'Include a number or result when possible: "Served 100+ customers daily" · "Reduced wait time by 15%"',
+  'Focus on what you contributed, not just your duties: "Improved" is stronger than "Responsible for"',
+];
+function addExp(title='', company='', start='', end='', bullets=[]) {
+  const list = document.getElementById('exp-list');
+  const n = list.children.length + 1;
+  const d = document.createElement('div');
+  d.className = 'block';
+  const defaultBullets = bullets.length ? bullets.map(b => brow(b)).join('') : brow('') + brow('') + brow('');
+  d.innerHTML = `
+    <div class="block-top">
+      <span class="block-lbl">Job ${n}</span>
+      <button class="rm-btn" onclick="this.closest('.block').remove(); renum('exp-list','Job'); save()">Remove</button>
+    </div>
+    <div class="row cols2">
+      <div class="fld">
+        <label>Your Job Title</label>
+        <input type="text" class="e-title" value="${x(title)}" placeholder="e.g. Cashier · RN · Sales Manager · Teacher · Technician" oninput="save()">
+      </div>
+      <div class="fld">
+        <label>Employer / Company Name</label>
+        <input type="text" class="e-company" value="${x(company)}" placeholder="e.g. Target · St. Mary's Hospital · Self-Employed" oninput="save()">
+      </div>
+    </div>
+    <div class="row cols2">
+      <div class="fld">
+        <label>Start Date</label>
+        <div class="date-wrap">
+          <input type="text" class="e-start date-text" value="${x(start)}" placeholder="e.g. March 2019 or pick →" oninput="save()">
+          <input type="month" tabindex="-1" onchange="setDateText(this,'e-start'); save()">
+          <button type="button" class="date-pick-btn" title="Pick from calendar" onclick="this.previousElementSibling.showPicker ? this.previousElementSibling.showPicker() : this.previousElementSibling.click()">📅</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label>End Date</label>
+        <div class="date-wrap">
+          <input type="text" class="e-end date-text" value="${x(end)}" placeholder="Present" oninput="save()">
+          <input type="month" tabindex="-1" onchange="setDateText(this,'e-end'); save()">
+          <button type="button" class="date-pick-btn" title="Pick from calendar" onclick="this.previousElementSibling.showPicker ? this.previousElementSibling.showPicker() : this.previousElementSibling.click()">📅</button>
+        </div>
+        <div class="tip">Type <strong>Present</strong> if this is your current job</div>
+      </div>
+    </div>
+    <div class="bullet-guide">
+      <strong>What did you do there?</strong> Write 2–5 bullet points describing your work.
+      Start each with an action word like <strong>Managed, Helped, Created, Trained, Operated, Maintained</strong>.
+      Include numbers when you can — "Served 80+ customers daily" is stronger than "Helped customers."
+    </div>
+    <div class="blist e-bullets">${defaultBullets}</div>
+    <button class="add-bullet" onclick="addB(this.previousElementSibling)">+ Add another bullet point</button>`;
+  list.appendChild(d);
+}
+
+// ── EDUCATION ─────────────────────────────────────────────────────────────────
+function addEdu(degree='', field='', school='', minor='', year='', gpa='') {
+  const list = document.getElementById('edu-list');
+  const n = list.children.length + 1;
+  const DEGS = ['Bachelor of Science','Bachelor of Arts','Associate of Science',
+    'Associate of Arts','Master of Science','Master of Business Administration',
+    'Doctor of Philosophy','Certificate / Diploma','High School Diploma / GED',
+    'Trade / Vocational Certification','Some College (No Degree)','Other'];
+  const opts = DEGS.map(d => `<option${d===degree?' selected':''}>${d}</option>`).join('');
+  const d = document.createElement('div');
+  d.className = 'block';
+  d.innerHTML = `
+    <div class="block-top">
+      <span class="block-lbl">Education ${n}</span>
+      <button class="rm-btn" onclick="this.closest('.block').remove(); renum('edu-list','Education'); save()">Remove</button>
+    </div>
+    <div class="row cols2">
+      <div class="fld">
+        <label>Type of Degree or Program</label>
+        <select class="ed-degree" onchange="save()">
+          <option value="">-- Select one --</option>${opts}
+        </select>
+      </div>
+      <div class="fld">
+        <label>Field of Study / What you studied</label>
+        <input type="text" class="ed-field" value="${x(field)}" placeholder="e.g. Nursing · Business · Computer Science · Welding" oninput="save()">
+      </div>
+    </div>
+    <div class="row cols2">
+      <div class="fld">
+        <label>School Name</label>
+        <input type="text" class="ed-school" value="${x(school)}" placeholder="e.g. Milwaukee Area Technical College" oninput="save()">
+      </div>
+      <div class="fld">
+        <label>Minor or Concentration <span class="opt">(optional)</span></label>
+        <input type="text" class="ed-minor" value="${x(minor)}" placeholder="e.g. Psychology · Data Analytics" oninput="save()">
+      </div>
+    </div>
+    <div class="row cols2">
+      <div class="fld">
+        <label>Graduation Year <span class="opt">(or expected)</span></label>
+        <div class="date-wrap">
+          <input type="text" class="ed-year date-text" value="${x(year)}" placeholder="e.g. 2022 · Expected May 2026" oninput="save()">
+          <input type="month" tabindex="-1" onchange="setDateText(this,'ed-year'); save()">
+          <button type="button" class="date-pick-btn" title="Pick from calendar" onclick="this.previousElementSibling.showPicker ? this.previousElementSibling.showPicker() : this.previousElementSibling.click()">📅</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label>GPA <span class="opt">(optional — include if 3.5 or above)</span></label>
+        <input type="text" class="ed-gpa" value="${x(gpa)}" placeholder="e.g. 3.8 / 4.0" oninput="save()">
+      </div>
+    </div>`;
+  list.appendChild(d);
+}
+
+// ── PROJECTS ─────────────────────────────────────────────────────────────────
+function addProj(title='', desc='', bullets=[]) {
+  const list = document.getElementById('proj-list');
+  const n = list.children.length + 1;
+  const d = document.createElement('div');
+  d.className = 'block';
+  d.innerHTML = `
+    <div class="block-top">
+      <span class="block-lbl">Project / Achievement ${n}</span>
+      <button class="rm-btn" onclick="this.closest('.block').remove(); renum('proj-list','Project / Achievement'); save()">Remove</button>
+    </div>
+    <div class="row cols2">
+      <div class="fld">
+        <label>Title or Name</label>
+        <input type="text" class="p-title" value="${x(title)}" placeholder="e.g. Community Garden Organizer · School App · Volunteer Coordinator" oninput="save()">
+      </div>
+      <div class="fld">
+        <label>One-sentence description</label>
+        <input type="text" class="p-desc" value="${x(desc)}" placeholder="e.g. Organized weekly food drives serving 200+ families in the local community" oninput="save()">
+      </div>
+    </div>
+    <div class="blist p-bullets">${bullets.map(b=>brow(b)).join('')}</div>
+    <button class="add-bullet" onclick="addB(this.previousElementSibling)">+ Add bullet point</button>`;
+  list.appendChild(d);
+}
+
+// ── BULLET HELPERS ────────────────────────────────────────────────────────────
+function brow(val='') {
+  return `<div class="brow">
+    <span class="brow-dot">•</span>
+    <input type="text" value="${x(val)}" placeholder="e.g. Managed a team of 6 employees and oversaw daily scheduling" oninput="save()">
+    <button class="bdel" onclick="this.closest('.brow').remove(); save()" title="Remove">×</button>
+  </div>`;
+}
+function addB(container, val='') {
+  const d = document.createElement('div');
+  d.innerHTML = brow(val);
+  container.appendChild(d.firstElementChild);
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function x(s) { return String(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function renum(listId, label) {
+  document.querySelectorAll(`#${listId} .block-lbl`).forEach((el,i) => el.textContent=`${label} ${i+1}`);
+  save();
+}
+function getBullets(container) {
+  return Array.from(container?.querySelectorAll('.brow input')||[])
+    .map(i=>i.value.trim()).filter(Boolean);
+}
+
+// ── COLLECT ───────────────────────────────────────────────────────────────────
+function collect() {
+  const v = id => (document.getElementById(id)||{}).value||'';
+  return {
+    name:           v('f-name'),
+    title:          v('f-title'),
+    location:       v('f-location'),
+    phone:          v('f-phone'),
+    email:          v('f-email'),
+    linkedin:       v('f-linkedin'),
+    github:         v('f-github'),
+    website:        v('f-website'),
+    summary:        v('f-summary'),
+    certifications: v('f-certs'),
+    competencies:   [...tags],
+    skills: Array.from(document.querySelectorAll('#skills-list .block')).map(b=>({
+      category: b.querySelector('.sk-cat')?.value?.trim()||'',
+      items:    b.querySelector('.sk-items')?.value?.trim()||'',
+    })),
+    experience: Array.from(document.querySelectorAll('#exp-list .block')).map(b=>({
+      title:   b.querySelector('.e-title')?.value?.trim()||'',
+      company: b.querySelector('.e-company')?.value?.trim()||'',
+      start:   b.querySelector('.e-start')?.value?.trim()||'',
+      end:     b.querySelector('.e-end')?.value?.trim()||'',
+      bullets: getBullets(b.querySelector('.e-bullets')),
+    })),
+    education: Array.from(document.querySelectorAll('#edu-list .block')).map(b=>({
+      degree: b.querySelector('.ed-degree')?.value?.trim()||'',
+      field:  b.querySelector('.ed-field')?.value?.trim()||'',
+      school: b.querySelector('.ed-school')?.value?.trim()||'',
+      minor:  b.querySelector('.ed-minor')?.value?.trim()||'',
+      year:   b.querySelector('.ed-year')?.value?.trim()||'',
+      gpa:    b.querySelector('.ed-gpa')?.value?.trim()||'',
+    })),
+    projects: Array.from(document.querySelectorAll('#proj-list .block')).map(b=>({
+      title:   b.querySelector('.p-title')?.value?.trim()||'',
+      desc:    b.querySelector('.p-desc')?.value?.trim()||'',
+      bullets: getBullets(b.querySelector('.p-bullets')),
+    })),
+    lab_bullets: [], lab_title: '', portfolio_note: '',
+  };
+}
+
+// ── AUTO-SAVE ─────────────────────────────────────────────────────────────────
+function save() {
+  try { sessionStorage.setItem('rv_draft', JSON.stringify(collect())); } catch(e){}
+}
+
+// ── RESTORE ───────────────────────────────────────────────────────────────────
+(function restore() {
+  try {
+    const d = JSON.parse(sessionStorage.getItem('rv_draft')||'null');
+    if (!d) { addExp(); addEdu(); return; }
+    const set = (id,v) => { const el=document.getElementById(id); if(el&&v!=null) el.value=v; };
+    set('f-name',     d.name);
+    set('f-title',    d.title);
+    set('f-location', d.location);
+    set('f-phone',    d.phone);
+    set('f-email',    d.email);
+    set('f-linkedin', d.linkedin);
+    set('f-github',   d.github);
+    set('f-website',  d.website);
+    set('f-summary',  d.summary);
+    set('f-certs',    d.certifications);
+    tags = d.competencies||[]; renderTags();
+    (d.skills||[]).forEach(s => addSkill(s.category, s.items));
+    if ((d.experience||[]).length) d.experience.forEach(e => addExp(e.title, e.company, e.start, e.end, e.bullets));
+    else addExp();
+    if ((d.education||[]).length) d.education.forEach(e => addEdu(e.degree, e.field, e.school, e.minor, e.year, e.gpa));
+    else addEdu();
+    (d.projects||[]).forEach(p => addProj(p.title, p.desc, p.bullets));
+  } catch(e) { addExp(); addEdu(); }
+})();
+
+// ── TOAST ─────────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+// ── GENERATE ─────────────────────────────────────────────────────────────────
+async function generate() {
+  const data = collect();
+  const status = document.getElementById('gen-status');
+  const btn    = document.getElementById('gen-btn');
+
+  if (!data.name.trim()) {
+    document.getElementById('f-name').focus();
+    document.getElementById('f-name').style.borderColor = 'var(--red)';
+    document.getElementById('f-name').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    status.textContent = '⚠ Please enter your name first.';
+    status.className = 'gen-status error';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Building your resume...';
+  status.textContent = 'This usually takes just a second...';
+  status.className = 'gen-status';
+
+  try {
+    const resp = await fetch('/generate', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(data),
+    });
+    if (!resp.ok) {
+      const err = await resp.json().catch(()=>({}));
+      throw new Error(err.error || 'Server error (HTTP ' + resp.status + ')');
+    }
+    const blob = await resp.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    const safe = data.name.toUpperCase().replace(/[^A-Z0-9]/g,'_');
+    a.download = safe + '_RESUME.docx';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+
+    status.textContent = '✓ ' + safe + '_RESUME.docx downloaded successfully!';
+    status.className = 'gen-status success';
+    showToast('✓ Resume downloaded! Check your Downloads folder.');
+  } catch(e) {
+    status.textContent = '✗ Error: ' + e.message;
+    status.className = 'gen-status error';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '⬇ Generate & Download Resume';
+  }
+}
+</script>
+</body>
+</html>
