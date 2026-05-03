@@ -1,6 +1,6 @@
 """
-KEVSEC Resume Creator — create.kevsec.com
-Flask app on port 5558.
+KEVSEC Resume Creator — Flask app
+Configure via .env or environment variables (see config.py / .env.example).
 """
 import os
 import re
@@ -8,11 +8,11 @@ import json
 import datetime
 from flask import Flask, request, jsonify, render_template, send_file
 from resume_builder import build_resume
+from config import SUBMIT_DIR, HOST, PORT, MAX_CONTENT_LENGTH
 
 app = Flask(__name__)
-app.config['MAX_CONTENT_LENGTH'] = 512 * 1024  # 512 KB max payload
+app.config['MAX_CONTENT_LENGTH'] = MAX_CONTENT_LENGTH
 
-SUBMIT_DIR = '/home/slankey/resumecreate/submissions'
 os.makedirs(SUBMIT_DIR, exist_ok=True)
 
 
@@ -150,4 +150,4 @@ def health():
 
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5558, debug=False)
+    app.run(host=HOST, port=PORT, debug=False)
